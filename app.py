@@ -1500,8 +1500,24 @@ with gr.Blocks() as demo:
     )
 
 if __name__ == "__main__":
+    # Vercel Speed Insights integration for performance monitoring
+    speed_insights_head = """
+    <script type="module">
+      // Import and initialize Vercel Speed Insights
+      import { injectSpeedInsights } from 'https://cdn.jsdelivr.net/npm/@vercel/speed-insights@latest/dist/index.mjs';
+      
+      // Initialize Speed Insights
+      // The script will automatically detect the Vercel environment and configure itself
+      injectSpeedInsights({
+        framework: 'gradio',
+        debug: false
+      });
+    </script>
+    """
+    
     demo.queue(max_size=50).launch(
         css=css,
+        head=speed_insights_head,
         mcp_server=True,
         ssr_mode=False,
         show_error=True,
