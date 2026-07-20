@@ -1499,9 +1499,17 @@ with gr.Blocks() as demo:
         queue=False,
     )
 
+speed_insights_head = """
+<script>
+window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+"""
+
 if __name__ == "__main__":
     demo.queue(max_size=50).launch(
         css=css,
+        head=speed_insights_head,
         mcp_server=True,
         ssr_mode=False,
         show_error=True,
